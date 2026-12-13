@@ -10,12 +10,12 @@ const {
 } = require('./simulator');
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
-// ¨ú±o²y¶¤¦Cªí
+// å–å¾—çƒéšŠåˆ—è¡¨
 app.get('/api/teams', (req, res) => {
     res.json({
         success: true,
@@ -26,7 +26,7 @@ app.get('/api/teams', (req, res) => {
     });
 });
 
-// ¨ú±o«ü©w²y¶¤ªº²y­û¦W³æ
+// å–å¾—æŒ‡å®šçƒéšŠçš„çƒå“¡åå–®
 app.get('/api/teams/:teamId/players', (req, res) => {
     try {
         const players = getPlayersForTeam(req.params.teamId);
@@ -45,7 +45,7 @@ app.get('/api/teams/:teamId/players', (req, res) => {
     }
 });
 
-// °õ¦æ¤ñÁÉ¼ÒÀÀ
+// åŸ·è¡Œæ¯”è³½æ¨¡æ“¬
 app.post('/api/simulate', (req, res) => {
     try {
         const {
