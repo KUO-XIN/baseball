@@ -366,6 +366,41 @@ function showResult(result) {
     document.getElementById('drawRate').textContent =
         `${result.drawRate}%`;
 
+    // 依照出現次數排序，取出最常出現的前三種比分
+    const topScores = Object.entries(result.scoreDistribution || {})
+        .map(([score, count]) => ({ score, count }))
+        .sort((a, b) => {
+            if (b.count !== a.count) return b.count - a.count;
+            const [aA, aB] = a.score.split('-').map(Number);
+            const [bA, bB] = b.score.split('-').map(Number);
+            return aA - bA || aB - bB;
+        })
+        .slice(0, 3);
+
+    const topScoresContainer = document.getElementById('topScores');
+    topScoresContainer.innerHTML = '';
+
+    topScores.forEach((item, index) => {
+        const row = document.createElement('div');
+        row.className = 'top-score-row';
+
+        const rank = document.createElement('span');
+        rank.className = 'top-score-rank';
+        rank.textContent = `#${index + 1}`;
+
+        const score = document.createElement('strong');
+        score.className = 'top-score-value';
+        score.textContent = item.score.replace('-', ' : ');
+
+        const stats = document.createElement('span');
+        stats.className = 'top-score-stats';
+        const percentage = (item.count / result.simulationCount * 100).toFixed(2);
+        stats.textContent = `${item.count.toLocaleString()} 次（${percentage}%）`;
+
+        row.append(rank, score, stats);
+        topScoresContainer.appendChild(row);
+    });
+
     resultSection.classList.remove('hidden');
 
     resultSection.scrollIntoView({
