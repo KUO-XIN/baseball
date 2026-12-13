@@ -147,7 +147,7 @@ button {
     display: none;
 }
 
-/* ²y­û°}®e */
+/* Â²yÂ­Ã»Â°}Â®e */
 
 .lineup-container {
     display: grid;
@@ -202,7 +202,7 @@ button {
     margin: 5px 0 15px;
 }
 
-/* ¼ÒÀÀµ²ªG */
+/* Â¼Ã’Ã€Ã€ÂµÂ²ÂªG */
 
 .result-section {
     margin-top: 40px;
@@ -258,6 +258,58 @@ button {
 .score-divider {
     color: #aab8ca;
     font-weight: bold;
+}
+
+.top-scores-description {
+    color: #687386;
+    font-size: 13px;
+    margin: -8px 0 18px;
+}
+
+.top-scores {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.top-score-row {
+    display: grid;
+    grid-template-columns: 55px 1fr auto;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: #f4f6f9;
+    border-radius: 8px;
+}
+
+.top-score-rank {
+    color: #607b9f;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.top-score-value {
+    color: #172b4d;
+    font-size: 22px;
+    text-align: center;
+}
+
+.top-score-stats {
+    color: #53647a;
+    font-size: 13px;
+    text-align: right;
+}
+
+@media (max-width: 500px) {
+    .top-score-row {
+        grid-template-columns: 40px 1fr;
+        gap: 8px;
+    }
+
+    .top-score-stats {
+        grid-column: 2;
+        text-align: center;
+    }
 }
 
 .rate-row,
